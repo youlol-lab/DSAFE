@@ -32,6 +32,10 @@ function validateConfig(overrides = {}) {
     errors.push('CLIENT_ID is required and must be set to a real application ID.');
   }
 
+  if (!config.mongoUri || isPlaceholder(config.mongoUri)) {
+    errors.push('MONGODB_URI is required and must be set to a valid MongoDB connection string.');
+  }
+
   return { config, errors };
 }
 
