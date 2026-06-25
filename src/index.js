@@ -48,8 +48,8 @@ client.securityState = {
 
 (async () => {
   try {
-    const dbConnected = await connectDB();
-    client.dbConnected = dbConnected;
+    await connectDB();
+
     loadCommands(client);
     loadEvents(client);
 
